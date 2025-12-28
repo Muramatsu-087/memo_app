@@ -1,5 +1,11 @@
 Rails.application.routes.draw do
-  devise_for :users
+  get "pages/terms"
+  devise_for :users, controllers: {
+    registrations: "users/registrations"
+  }
+
   root "memos#index"
   resources :memos
+  get "terms", to: "pages#terms"
+
 end

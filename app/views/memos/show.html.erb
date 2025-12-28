@@ -1,7 +1,19 @@
-#<h1>Memos#show</h1>
-#<p>Find me in app/views/memos/show.html.erb</p>
 <h1><%= @memo.title %></h1>
-<p><%= @memo.content %></p>
 
-<%= link_to "編集", edit_memo_path(@memo), class: "btn btn-secondary" %>
-<%= link_to "一覧に戻る", memos_path, class: "btn btn-primary" %>
+<div class="mb-4">
+  <p><%= simple_format(@memo.content) %></p>
+</div>
+
+<p class="text-muted">
+  作成: <%= @memo.created_at.strftime("%Y/%m/%d %H:%M") %><br>
+  更新: <%= @memo.updated_at.strftime("%Y/%m/%d %H:%M") %>
+</p>
+
+<hr>
+
+<%= link_to "編集", edit_memo_path(@memo), class: "btn btn-outline-primary" %>
+<%= link_to "削除", memo_path(@memo),
+            method: :delete,
+            data: { confirm: "本当に削除しますか？" },
+            class: "btn btn-outline-danger" %>
+<%= link_to "一覧に戻る", memos_path, class: "btn btn-outline-secondary" %>
